@@ -1,0 +1,134 @@
+[
+  {
+    "bank": "stub-bank",
+    "transaction_id": "tx_test_user_0",
+    "occurred_at": "2025-08-10T18:10:14.167635",
+    "amount": 13538,
+    "currency": "KRW",
+    "merchant": "Tving",
+    "card_company": "KB",
+    "account_number_masked": "1234-****-****-5678",
+    "category": "ott"
+  },
+  {
+    "bank": "stub-bank",
+    "transaction_id": "tx_test_user_1",
+    "occurred_at": "2025-08-02T18:10:14.167635",
+    "amount": 5333,
+    "currency": "KRW",
+    "merchant": "Amazon Prime",
+    "card_company": "KB",
+    "account_number_masked": "1234-****-****-5678",
+    "category": "ott"
+  },
+  {
+    "bank": "stub-bank",
+    "transaction_id": "tx_test_user_2",
+    "occurred_at": "2025-07-04T18:10:14.167635",
+    "amount": 15227,
+    "currency": "KRW",
+    "merchant": "Udemy",
+    "card_company": "KB",
+    "account_number_masked": "1234-****-****-5678",
+    "category": "education"
+  },
+  {
+    "bank": "stub-bank",
+    "transaction_id": "tx_test_user_3",
+    "occurred_at": "2025-07-29T18:10:14.167635",
+    "amount": 5013,
+    "currency": "KRW",
+    "merchant": "Amazon Prime",
+    "card_company": "Hyundai",
+    "account_number_masked": "1234-****-****-5678",
+    "category": "ott"
+  },
+  {
+    "bank": "stub-bank",
+    "transaction_id": "tx_test_user_4",
+    "occurred_at": "2025-08-19T18:10:14.167635",
+    "amount": 5448,
+    "currency": "KRW",
+    "merchant": "Steam",
+    "card_company": "KB",
+    "account_number_masked": "1234-****-****-5678",
+    "category": "gaming"
+  },
+  {
+    "bank": "stub-bank",
+    "transaction_id": "tx_test_user_5",
+    "occurred_at": "2025-07-01T18:10:14.167635",
+    "amount": 13657,
+    "currency": "KRW",
+    "merchant": "Wavve",
+    "card_company": "Shinhan",
+    "account_number_masked": "1234-****-****-5678",
+    "category": "ott"
+  },
+  {
+    "bank": "stub-bank",
+    "transaction_id": "tx_test_user_6",
+    "occurred_at": "2025-07-16T18:10:14.167635",
+    "amount": 11965,
+    "currency": "KRW",
+    "merchant": "MyFitnessPal",
+    "card_company": "Hyundai",
+    "account_number_masked": "1234-****-****-5678",
+    "category": "health_fitness"
+  },
+  {
+    "bank": "stub-bank",
+    "transaction_id": "tx_test_user_7",
+    "occurred_at": "2025-08-12T18:10:14.167635",
+    "amount": 11951,
+    "currency": "KRW",
+    "merchant": "Dropbox",
+    "card_company": "Hyundai",
+    "account_number_masked": "1234-****-****-5678",
+    "category": "storage_tools"
+  },
+  {
+    "bank": "stub-bank",
+    "transaction_id": "tx_test_user_8",
+    "occurred_at": "2025-06-29T18:10:14.167635",
+    "amount": 12898,
+    "currency": "KRW",
+    "merchant": "Watcha",
+    "card_company": "Hyundai",
+    "account_number_masked": "1234-****-****-5678",
+    "category": "ott"
+  },
+  {
+    "bank": "stub-bank",
+    "transaction_id": "tx_test_user_9",
+    "occurred_at": "2025-07-13T18:10:14.167635",
+    "amount": 11531,
+    "currency": "KRW",
+    "merchant": "Headspace",
+    "card_company": "KB",
+    "account_number_masked": "1234-****-****-5678",
+    "category": "health_fitness"
+  },
+  {
+    "bank": "stub-bank",
+    "transaction_id": "tx_test_user_10",
+    "occurred_at": "2025-07-22T18:10:14.167635",
+    "amount": 11820,
+    "currency": "KRW",
+    "merchant": "MyFitnessPal",
+    "card_company": "Hyundai",
+    "account_number_masked": "1234-****-****-5678",
+    "category": "health_fitness"
+  },
+  {
+    "bank": "stub-bank",
+    "transaction_id": "tx_test_user_11",
+    "occurred_at": "2025-07-10T18:10:14.167635",
+    "amount": 10319,
+    "currency": "KRW",
+    "merchant": "Fitbit Premium",
+    "card_company": "Shinhan",
+    "account_number_masked": "1234-****-****-5678",
+    "category": "health_fitness"
+  }
+]
