@@ -6,6 +6,7 @@ from .routes.routes import router as api_router
 from .routes.auth_routes import router as auth_router
 from .routes.notification_routes import router as notification_router
 from .routes.dashboard_routes import router as dashboard_router
+from .routes.company_routes import router as company_router
 import os
 
 app = FastAPI(
@@ -109,6 +110,9 @@ app.include_router(notification_router, prefix="/api/v1", tags=["notifications"]
 
 # 대시보드 라우터 추가
 app.include_router(dashboard_router, prefix="/api/v1", tags=["dashboard"])
+
+# 회사 정보 확인 라우터 추가
+app.include_router(company_router, prefix="/api/v1", tags=["company"])
 
 # 정적 파일 서빙 (static 폴더)
 if os.path.exists("static"):

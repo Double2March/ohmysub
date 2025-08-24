@@ -16,6 +16,15 @@ class UserLogin(BaseModel):
     password: str = Field(..., description="비밀번호")
 
 
+class User(BaseModel):
+    """사용자 모델"""
+    id: str
+    email: str
+    name: str
+    created_at: datetime
+    updated_at: datetime
+
+
 class UserResponse(BaseModel):
     """사용자 정보 응답"""
     id: str

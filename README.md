@@ -10,7 +10,8 @@
 
 #### 1) 가상환경 생성 및 활성화
 ```bash
-python -m venv .venv
+# Python 3.12 이상 필요
+python3.12 -m venv .venv
 . .venv/Scripts/Activate.ps1  # Windows PowerShell
 # 또는
 source .venv/bin/activate     # Linux/Mac
@@ -18,6 +19,7 @@ source .venv/bin/activate     # Linux/Mac
 
 #### 2) 의존성 설치
 ```bash
+pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
@@ -184,3 +186,43 @@ graph TD
     P[GET /api/v1/subscriptions] --> Q[DatabaseStore]
     Q --> R[SQLite 조회]
     R --> S[구독 서비스 목록 반환]
+
+    baemin
+    
+
+    claude 
+    
+
+    coupang
+    
+    gemini
+    
+    genie
+    
+
+    melon
+    
+
+    netflix
+    
+
+    openai
+    
+
+    spotify
+    
+
+    spotv
+    
+
+    tiving
+    
+
+    wavve
+    
+
+    yogiyo
+    
+
+    youtube
+    
