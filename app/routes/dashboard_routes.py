@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 from ..database.connection import get_db
 from ..notification_service import NotificationService, CostAnalysisService, RenewalReminderService
 from ..database.store import DatabaseStore
+from ..schemas.notification import CostAnalysisRequest
 from ..auth_utils import get_current_user_id
 from datetime import date, timedelta
 
@@ -18,10 +19,10 @@ def get_dashboard_summary(
     """대시보드 요약 정보 - 모든 핵심 데이터를 한 번에 제공"""
     
     # 각 서비스 인스턴스 생성
-    db_store = DatabaseStore()
+    db_store = DatabaseStore(db)
     notification_service = NotificationService(db)
     renewal_service = RenewalReminderService(db)
-    
+
     # 구독 서비스 목록
     subscriptions = db_store.list_subscriptions(current_user)
     
@@ -47,7 +48,6 @@ def get_dashboard_summary(
     
     # 최근 거래 (지난 30일)
     recent_transactions = db_store.get_user_transactions(current_user, limit=100)
-    print(recent_transactions)
     recent_spending = sum(t.amount for t in recent_transactions)
     
     return {
@@ -117,15 +117,14 @@ def get_cost_trends_chart(
     end_date = date.today()
     start_date = end_date - timedelta(days=months * 30)
     
-    from ..notification_schemas import CostAnalysisRequest
     request = CostAnalysisRequest(
         start_date=start_date,
         end_date=end_date,
         include_predictions=False
     )
-    
+
     analysis = cost_service.analyze_costs(current_user, request)
-    
+
     return {
         "labels": [trend.date.strftime("%Y-%m") for trend in analysis.cost_trends],
         "datasets": [
@@ -151,9 +150,8 @@ def get_category_breakdown_chart(
     
     cost_service = CostAnalysisService(db)
     
-    from ..notification_schemas import CostAnalysisRequest
     request = CostAnalysisRequest(include_predictions=False)
-    
+
     analysis = cost_service.analyze_costs(current_user, request)
     
     colors = [
@@ -192,7 +190,7 @@ def get_spending_insights(
 ) -> Dict[str, Any]:
     """지출 인사이트 위젯"""
     
-    db_store = DatabaseStore()
+    db_store = DatabaseStore(db)
     subscriptions = db_store.list_subscriptions(current_user)
     
     if not subscriptions:
@@ -251,7 +249,7 @@ def get_upcoming_bills(
 ) -> List[Dict[str, Any]]:
     """다가오는 결제 일정"""
     
-    db_store = DatabaseStore()
+    db_store = DatabaseStore(db)
     subscriptions = db_store.list_subscriptions(current_user)
     
     today = date.today()

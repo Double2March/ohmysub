@@ -1,8 +1,14 @@
-import boto3
 import json
 import logging
 from typing import Dict, Any, Optional
-from botocore.exceptions import ClientError, NoCredentialsError
+
+try:
+    import boto3
+    from botocore.exceptions import ClientError, NoCredentialsError
+except ImportError:
+    boto3 = None
+    ClientError = Exception
+    NoCredentialsError = Exception
 
 logger = logging.getLogger(__name__)
 
@@ -19,7 +25,10 @@ class BedrockAgentClient:
         """
         self.agent_id = agent_id
         self.region = region
-        
+
+        if boto3 is None:
+            raise ValueError("boto3가 설치되지 않았습니다. pip install boto3를 실행해주세요.")
+
         try:
             # Bedrock Agent Runtime 클라이언트 생성
             self.bedrock_agent_runtime = boto3.client(

@@ -92,11 +92,12 @@ def root():
 
 @app.get("/health")
 def health():
+    from datetime import datetime, timezone
     return {
         "status": "healthy",
         "service": "OhMySub",
         "version": "2.1.0",
-        "timestamp": "2024-01-01T00:00:00Z"
+        "timestamp": datetime.now(timezone.utc).isoformat()
     }
 
 # 인증 라우터 추가

@@ -181,11 +181,11 @@ class CostAnalysisService:
             )
             trends.append(trend)
             
-            # 다음 달로
+            # 다음 달로 (말일 오버플로우 방지)
             if current_date.month == 12:
-                current_date = current_date.replace(year=current_date.year + 1, month=1)
+                current_date = current_date.replace(year=current_date.year + 1, month=1, day=1)
             else:
-                current_date = current_date.replace(month=current_date.month + 1)
+                current_date = current_date.replace(month=current_date.month + 1, day=1)
         
         return trends
     

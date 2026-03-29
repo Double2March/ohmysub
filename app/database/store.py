@@ -8,15 +8,9 @@ from ..schemas.main import CardPayment, SubscriptionItem
 
 class DatabaseStore:
     """SQLAlchemy 기반 영구 저장소"""
-    
-    def __init__(self):
-        self.db: Optional[Session] = None
-    
-    def _get_db(self) -> Session:
-        """데이터베이스 세션 가져오기"""
-        if not self.db:
-            self.db = next(get_db())
-        return self.db
+
+    def __init__(self, db: Session):
+        self.db = db
     
     def save_bank_api_transactions(self, api_response: Dict[str, Any], user_id: str) -> int:
         """
@@ -29,7 +23,7 @@ class DatabaseStore:
         Returns:
             저장된 거래내역 수
         """
-        db = self._get_db()
+        db = self.db
         saved_count = 0
         
         if "res_list" not in api_response:
@@ -91,7 +85,7 @@ class DatabaseStore:
     
     def save_transactions(self, payments: List[CardPayment], user_id: str) -> None:
         """거래 내역을 데이터베이스에 저장"""
-        db = self._get_db()
+        db = self.db
         
         for payment in payments:
             # 중복 체크
@@ -117,7 +111,7 @@ class DatabaseStore:
     
     def save_subscriptions(self, items: List[SubscriptionItem], user_id: str) -> None:
         """구독 서비스를 데이터베이스에 저장"""
-        db = self._get_db()
+        db = self.db
         
         for item in items:
             # 기존 구독 서비스 확인
@@ -168,7 +162,7 @@ class DatabaseStore:
     
     def list_subscriptions(self, user_id: str) -> List[SubscriptionItem]:
         """사용자의 구독 서비스 목록 조회"""
-        db = self._get_db()
+        db = self.db
         
         db_items = db.query(SubscriptionItemDB).filter(
             SubscriptionItemDB.user_id == user_id
@@ -199,7 +193,7 @@ class DatabaseStore:
     
     def get_transactions_by_service(self, service_name: str, user_id: str) -> List[CardPayment]:
         """특정 구독 서비스의 거래 내역 조회"""
-        db = self._get_db()
+        db = self.db
         
         # 구독 서비스 찾기
         subscription = db.query(SubscriptionItemDB).filter(
@@ -236,7 +230,7 @@ class DatabaseStore:
     
     def search_subscriptions(self, query: str, user_id: str) -> List[SubscriptionItem]:
         """서비스명으로 구독 서비스 검색"""
-        db = self._get_db()
+        db = self.db
         
         db_items = db.query(SubscriptionItemDB).filter(
             and_(
@@ -269,7 +263,7 @@ class DatabaseStore:
     
     def get_subscription_summary(self, user_id: str) -> Dict[str, Any]:
         """구독 서비스 요약 정보"""
-        db = self._get_db()
+        db = self.db
         
         # 총 구독 수
         total_count = db.query(SubscriptionItemDB).filter(
@@ -316,7 +310,7 @@ class DatabaseStore:
     
     def delete_subscription(self, service_name: str, user_id: str) -> bool:
         """구독 서비스 삭제"""
-        db = self._get_db()
+        db = self.db
         
         subscription = db.query(SubscriptionItemDB).filter(
             and_(
@@ -341,7 +335,7 @@ class DatabaseStore:
     
     def get_user_transactions(self, user_id: str, limit: int = 100) -> List[CardPayment]:
         """사용자의 거래 내역 조회"""
-        db = self._get_db()
+        db = self.db
         
         db_transactions = db.query(CardPaymentDB).filter(
             CardPaymentDB.user_id == user_id
@@ -364,7 +358,5 @@ class DatabaseStore:
         return transactions
     
     def close(self):
-        """데이터베이스 연결 종료"""
-        if self.db:
-            self.db.close()
-            self.db = None
+        """데이터베이스 연결 종료 (세션은 FastAPI Depends가 관리)"""
+        pass

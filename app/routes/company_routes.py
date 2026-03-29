@@ -4,7 +4,7 @@ from typing import Optional, Dict, Any
 import logging
 from ..llm.bedrock_agent import get_bedrock_client
 from ..auth_utils import get_current_user
-from ..schemas.auth import User
+from ..schemas.auth import TokenData
 from .mock_data_generator import generate_mock_subscription_data
 
 logger = logging.getLogger(__name__)
@@ -27,7 +27,7 @@ class CompanyCheckResponse(BaseModel):
 @router.post("/check_company", response_model=CompanyCheckResponse)
 async def check_company(
     request: CompanyCheckRequest,
-    current_user: User = Depends(get_current_user)
+    current_user: TokenData = Depends(get_current_user)
 ):
     """
     회사 정보 확인 및 분석
@@ -81,7 +81,7 @@ async def check_company(
 async def check_company_get(
     company_name: str,
     include_analysis: bool = Query(True, description="분석 결과 포함 여부"),
-    current_user: User = Depends(get_current_user)
+    current_user: TokenData = Depends(get_current_user)
 ):
     """
     GET 방식으로 회사 정보 확인
@@ -97,7 +97,7 @@ async def check_company_get(
 
 @router.get("/bedrock-agent/info")
 async def get_bedrock_agent_info(
-    current_user: User = Depends(get_current_user)
+    current_user: TokenData = Depends(get_current_user)
 ):
     """
     Bedrock Agent 정보 조회
@@ -145,8 +145,8 @@ async def get_bedrock_agent_info(
 
 @router.post("/mock-test")
 async def mock_test(
-    company: list[str],
-    id: str = "" # 사용자 email ID
+    company: list[str] = Query(..., description="은행 코드 리스트"),
+    id: str = Query("", description="사용자 email ID"),
 ):
     """
     모의 구독 데이터 테스트 엔드포인트
@@ -174,8 +174,8 @@ async def mock_test(
 
 @router.post("/sync-transactions")
 async def sync_transactions(
-    company: list[str],
-    id: str = "" # 사용자 email ID
+    company: list[str] = Query(..., description="은행 코드 리스트"),
+    id: str = Query("", description="사용자 email ID"),
 ):
     """
     거래내역 동기화 및 분석

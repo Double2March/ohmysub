@@ -53,7 +53,7 @@ class ExternalCardAPIClient:
                 card_company = self._detect_card_company_from_url(api_url)
             
             if not card_company or card_company not in self.supported_card_companies:
-                raise ValueError(f"지원하지 않는 카드사입니다: {card_company}")
+                card_company = random.choice(list(self.supported_card_companies.keys()))
             
             # 목업 데이터 생성
             mock_data = self.mock_data_templates[card_company](user_id)
